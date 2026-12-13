@@ -41,7 +41,7 @@
 | `src/scheduler.js` | Pure free-slot logic (no Chrome APIs) |
 | `src/storage.js` | `chrome.storage.local` state (settings, day, history) |
 | `app.html` / `app.js` / `app.css` | UI for the popup and the pop-up window: Today, Capture, Settings, Connect |
-| `tests/scheduler.test.js` | Run with `npm test` (Node 20+). 30 tests, all passing. |
+| `tests/scheduler.test.js` | Run with `npm test` (Node 20+). 34 tests, all passing. |
 | `README.md` | User-facing setup guide and privacy table |
 
 ## Status (2026-12-11)
@@ -78,3 +78,6 @@
 - Capture screen: `#stream-titles` and `#stream-box` show the live reply (`showStream` in app.js).
 - `bench/`: `cases.json` (15 cases, fixed now 2026-12-08 10:00 Stockholm), `grade.js`, `prices.json` (check the prices on Google's site), and `run.js`, which reads `.env` and writes RESULTS.md and bench/results.json.
 - Secrets: `.env` is git-ignored and `.env.example` is the template.
+- Days without a time: the prompt lists the next 14 dates, and a named day becomes a whole-day window that the scheduler narrows to the work windows. All task fields are required, in a fixed order, and a preferred window needs both ends.
+- Known gaps: "tomorrow morning" is read as 08:00–12:00, so it misses the 06:00–07:15 work windows and is booked in the evening. "For Friday's workshop" is not always read as a deadline.
+- RESULTS.md is from before this prompt change and needs a full rerun. Flash's free tier allows 20 requests a day.

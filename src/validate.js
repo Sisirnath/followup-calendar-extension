@@ -47,6 +47,9 @@ export function validateReply(raw) {
     const ps = checkTime(errors, `${at}.preferredStart`, t.preferredStart);
     const pe = checkTime(errors, `${at}.preferredEnd`, t.preferredEnd);
     if (ps !== null && pe !== null && pe <= ps) errors.push(`${at}.preferredEnd must be after preferredStart`);
+    if (t.exactTime !== true && !!t.preferredStart !== !!t.preferredEnd) {
+      errors.push(`${at}: preferredStart and preferredEnd must both be set, or both be null`);
+    }
     if (t.exactTime === true && !t.preferredStart) errors.push(`${at}: exactTime is true, so preferredStart is required`);
   });
 

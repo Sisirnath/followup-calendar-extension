@@ -1,5 +1,7 @@
 # FollowUp — model benchmark
 
+> **Note:** these results are from before the prompt was changed to handle a day named without a time ("tomorrow", "mañana"). Both models need a fresh `npm run bench` with the new prompt. Do not use `--fill` on this table, because it would mix the two prompts.
+
 Run on 2026-12-13 06:12 UTC with `npm run bench`. 15 baseline notes from [bench/cases.json](bench/cases.json); the "current time" is fixed at 2026-12-08T10:00:00+01:00 (Europe/Stockholm) so results are repeatable.
 
 | Model | Success | Valid JSON (1st try) | Schema-valid (1st try) | Valid after 1 retry | Median latency | Median time to first token | Tokens in / out | Cost of answered runs (paid tier) |

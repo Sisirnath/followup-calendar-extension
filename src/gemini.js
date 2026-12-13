@@ -23,12 +23,24 @@ export const SCHEMA = {
           exactTime: { type: "BOOLEAN", description: "true only if the user named a specific clock time to start (e.g. 'at 7pm')" },
           notes: { type: "STRING", nullable: true, description: "Any extra detail worth keeping in the calendar event" },
         },
-        required: ["title", "durationMinutes"],
+        // Every field is required (null when unknown) and written in this order, so the model decides the
+        // start of a window before its end and cannot silently skip either.
+        required: ["title", "durationMinutes", "exactTime", "deadline", "preferredStart", "preferredEnd", "notes"],
+        propertyOrdering: ["title", "durationMinutes", "exactTime", "deadline", "preferredStart", "preferredEnd", "notes"],
       },
     },
   },
   required: ["tasks"],
 };
+
+/** "Tue 2026-12-08 (today), Wed 2026-12-09 (tomorrow), ..." so the model looks dates up instead of computing them. */
+function upcomingDays(now, count = 14) {
+  return Array.from({ length: count }, (_, i) => {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 12);
+    const name = d.toLocaleDateString("en-US", { weekday: "short" });
+    return `${name} ${toLocalISO(d).slice(0, 10)}${i === 0 ? " (today)" : i === 1 ? " (tomorrow)" : ""}`;
+  }).join(", ");
+}
 
 export function buildPrompt({ text, meetingTitle, meetingStart, meetingEnd, now, timeZone }) {
   const mStart = meetingStart ? new Date(meetingStart) : null;
@@ -41,9 +53,10 @@ Context:
 - Meeting/class that just ended: "${meetingTitle || "unknown"}"
 - That meeting ran ${mStart ? toLocalISO(mStart) : "?"} to ${mEnd ? toLocalISO(mEnd) : "?"}${mDur ? ` (${mDur} minutes)` : ""}
 - Current local time: ${toLocalISO(now)} (${weekday}), time zone ${timeZone}
+- Calendar: ${upcomingDays(now)}
 
 Rules:
-- Return one task per distinct action item. Ignore chit-chat.
+- Return one task per distinct action item, and never the same item twice. Ignore chit-chat.
 - durationMinutes, in this order of priority:
   1. The duration the user states ("2 hrs", "45 min", "2 x 45 min" = 90).
   2. If the task IS the meeting/class itself (e.g. "reschedule this", "redo this session", "catch up on
@@ -56,8 +69,15 @@ Rules:
     exactTime = true. In every other case exactTime = false.
   * Part of day ("tonight", "Saturday morning") -> a window: morning 08:00–12:00, afternoon 12:00–17:00,
     evening/tonight 18:00–22:00, on the right date.
-  * Not mentioned -> both null.
-- Resolve relative dates ("tomorrow", "next Monday", "this weekend") from the current local time above.
+  * Day or range of days without a time ("tomorrow", "on Saturday", "this weekend", "next week") -> the whole
+    of it: preferredStart = 00:00 on the first day, preferredEnd = 23:59 on the last day. Never drop the day.
+  * "due Thursday", "by Friday", "before Friday", or something needed for an event ("for Monday's class") is a
+    deadline, not a preferred day. A plain "on Friday" or
+    "Friday" is the day to do the task: set preferredStart / preferredEnd and leave deadline null.
+  * Always set preferredStart and preferredEnd together, or leave both null.
+  * Nothing said about when to work on it -> both null.
+- The note can be in any language. Apply these rules to the same words in that language.
+- Resolve relative dates ("tomorrow", "next Monday", "this weekend") by looking them up in the calendar above.
 - All times must be full ISO 8601 with the UTC offset of the user's time zone, e.g. 2026-12-08T19:00:00-05:00.
 - Keep titles short; mention the course/meeting if it helps (e.g. "Physics lab report").
 

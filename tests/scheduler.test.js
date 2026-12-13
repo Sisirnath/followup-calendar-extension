@@ -136,3 +136,10 @@ test("busy meetings inside a window are respected", () => {
   const [r] = scheduleTasks([{ title: "T", durationMinutes: 30 }], busy, base, DEFAULT_RULES);
   assert.equal(r.start, at(21));
 });
+
+test("a whole-day preference is booked on that day, inside a work window", () => {
+  // Wed, two days ahead: without the preference this would be booked on Mon evening.
+  const [r] = scheduleTasks([{ title: "Review", durationMinutes: 60, preferredStart: iso(at(0, 0, 2)), preferredEnd: iso(at(23, 59, 2)) }], [], base, DEFAULT_RULES);
+  assert.equal(r.status, "preferred");
+  assert.equal(r.start, at(6, 0, 2));
+});

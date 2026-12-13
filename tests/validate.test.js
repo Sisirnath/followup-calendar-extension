@@ -84,3 +84,9 @@ test("benchmark grader checks count, minutes and dates", () => {
   assert.equal(wrong.pass, false);
   assert.match(wrong.fails[0], /60 min, expected 120/);
 });
+
+test("a preferred window needs both ends, unless it is an exact time", () => {
+  const t = { title: "x", durationMinutes: 30, preferredStart: "2026-12-09T00:00:00+01:00", preferredEnd: null, exactTime: false };
+  assert.match(validateReply({ tasks: [t] }).errors.join(), /must both be set, or both be null/);
+  assert.equal(validateReply({ tasks: [{ ...t, exactTime: true }] }).ok, true);
+});
