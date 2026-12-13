@@ -1,4 +1,4 @@
-import { getSettings, saveSettings, getDay, updateDay, getHistory, addHistory, removeHistory, updateHistory } from "./src/storage.js";
+import { DEFAULT_SETTINGS, getSettings, saveSettings, getDay, updateDay, getHistory, addHistory, removeHistory, updateHistory } from "./src/storage.js";
 import {
   isSignedIn, signIn, signOut, fetchBusy, createTaskEvent, updateTaskEvent, deleteTaskEvent, taskEventExists, TIMEZONE, redirectUrl,
 } from "./src/calendar.js";
@@ -548,7 +548,7 @@ $("btn-google-toggle").addEventListener("click", async () => {
 $("btn-test-key").addEventListener("click", async () => {
   $("test-result").textContent = "Testing…";
   try {
-    await testKey($("s-key").value.trim(), $("s-model").value.trim() || "gemini-flash-latest");
+    await testKey($("s-key").value.trim(), $("s-model").value.trim() || DEFAULT_SETTINGS.geminiModel);
     $("test-result").textContent = "Works ✅";
   } catch (e) {
     $("test-result").textContent = `Failed: ${e.message}`;
@@ -559,7 +559,7 @@ $("settings-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   await saveSettings({
     geminiKey: $("s-key").value.trim(),
-    geminiModel: $("s-model").value.trim() || "gemini-flash-latest",
+    geminiModel: $("s-model").value.trim() || DEFAULT_SETTINGS.geminiModel,
     morningTime: $("s-morning").value || "08:00",
     reminderMinutes: Math.max(0, parseInt($("s-reminder").value, 10) || 0),
   });

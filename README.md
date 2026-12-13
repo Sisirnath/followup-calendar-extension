@@ -59,7 +59,7 @@ This sign-in method (`launchWebAuthFlow`, the same one the Trello extension uses
 ### 4. Gemini key
 1. Get a key at <https://aistudio.google.com/apikey>.
 2. Click the FollowUp icon, open **Settings**, paste the key, then click **Test key** and **Save**.
-   The default model is `gemini-flash-latest`. You can change it to any model your key can use.
+   The default model is `gemini-flash-lite-latest`, which was faster and more accurate than `gemini-flash-latest` in our [benchmark](RESULTS.md). You can change it to any model your key can use.
 
 ### 5. Connect your calendar
 Open **Today** and click **Connect Google Calendar**. Google will warn *"Google hasn't verified this app"*. That's expected, because it's your own app in testing mode. Click **Continue** and allow access.

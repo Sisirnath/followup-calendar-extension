@@ -14,7 +14,7 @@
    own Allow page, then "Connected ✓".
 
 ## Decisions already made (don't change without asking the user)
-- **LLM:** Gemini via an API key the user enters in Settings. Default model `gemini-flash-latest`.
+- **LLM:** Gemini via an API key the user enters in Settings. Default model `gemini-flash-lite-latest` (chosen from the benchmark in RESULTS.md).
   Under consideration: Chrome's built-in Gemini Nano as a no-key option, keeping the API key as a fallback.
 - **OAuth scopes are deliberately narrow:** `calendar.events.readonly` + `calendar.app.created`.
   The extension can never edit or delete the user's existing meetings.
