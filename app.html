@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FollowUp</title>
+    <link rel="stylesheet" href="app.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><img src="icons/icon48.png" alt="" width="22" height="22" /> FollowUp</div>
+      <nav class="tabs" role="tablist">
+        <button class="tab" data-view="today" role="tab">Today</button>
+        <button class="tab" data-view="rules" role="tab">Rules</button>
+        <button class="tab" data-view="settings" role="tab">Settings</button>
+      </nav>
+    </header>
+
+    <main>
+      <div id="banner" class="banner" hidden></div>
+
+      <!-- TODAY -->
+      <section id="view-today" class="view" hidden>
+        <div id="signed-out" class="connect" hidden>
+          <div class="connect-logo"><img src="icons/icon128.png" alt="" width="40" height="40" /> FollowUp</div>
+          <h2>Connect to continue</h2>
+          <button id="btn-signin" class="primary big">Connect your Google account</button>
+          <div id="setup-help" class="perm" hidden>
+            <p><strong>One-time setup:</strong> in Google Cloud → Clients, create a <em>Web application</em> client and add this <em>Authorized redirect URI</em>:</p>
+            <p><code class="redirect-url"></code> <button type="button" class="link copy-redirect">Copy</button></p>
+            <p>Then paste its Client ID into <code>src/config.js</code> and reload the extension.</p>
+          </div>
+          <div class="perm">
+            <p><strong>FollowUp will be able to:</strong></p>
+            <ul>
+              <li>See your calendar events (read-only)</li>
+              <li>Book tasks on its own “FollowUp Tasks” calendar</li>
+            </ul>
+            <p><strong>FollowUp will not be able to:</strong></p>
+            <ul>
+              <li>Change or delete your existing meetings</li>
+              <li>Read your email or see your password</li>
+            </ul>
+          </div>
+        </div>
+
+        <div id="connected" class="connect" hidden>
+          <div class="connected-line"><span class="tick">✓</span> Connected to Google Calendar</div>
+          <p class="muted">You're all set. Pick today's meetings that need a follow-up.</p>
+          <button id="btn-continue" class="primary big">Continue</button>
+        </div>
+
+        <div id="today-body" hidden>
+          <div id="morning-intro" class="intro" hidden>
+            <h2>Good morning!</h2>
+            <p>Tick the meetings or classes that need a follow-up. I'll ask what to schedule as soon as each one ends.</p>
+          </div>
+          <div class="row-between">
+            <h3 id="today-title">Today's meetings</h3>
+            <button id="btn-refresh" class="ghost small" title="Reload from Google Calendar">↻ Refresh</button>
+          </div>
+          <ul id="meetings" class="meetings"></ul>
+          <p id="no-meetings" class="muted center" hidden>No timed meetings on your calendar today.</p>
+          <div id="morning-actions" class="actions" hidden>
+            <button id="btn-select-all" class="ghost">Select all</button>
+            <button id="btn-confirm" class="primary">Done</button>
+          </div>
+
+          <h3 class="section-gap">Recently booked</h3>
+          <ul id="history" class="history"></ul>
+          <p id="no-history" class="muted">Nothing booked yet.</p>
+        </div>
+      </section>
+
+      <!-- CAPTURE -->
+      <section id="view-capture" class="view" hidden>
+        <div id="capture-form">
+          <p class="eyebrow" id="capture-when"></p>
+          <h2 id="capture-title"></h2>
+          <p class="muted">Any actions to schedule? Write them the way you'd say them: what it is, roughly how long, when it's due, and when you'd like to do it.</p>
+          <textarea
+            id="capture-text"
+            rows="6"
+            placeholder="e.g. Math HW chapter 5, about 2 hours, due Thursday – do it tomorrow evening.&#10;Read lab handout, 30 min, before next class."
+          ></textarea>
+          <div class="actions">
+            <button id="btn-nothing" class="ghost">Nothing to do</button>
+            <button id="btn-snooze" class="ghost">Ask in 15 min</button>
+            <button id="btn-schedule" class="primary">Schedule</button>
+          </div>
+          <p class="hint">Tip: press <kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd> to schedule.</p>
+        </div>
+        <div id="capture-working" class="center" hidden>
+          <div class="spinner"></div>
+          <p id="working-text">Reading your note…</p>
+          <ul id="stream-titles" class="stream-titles"></ul>
+          <details id="stream-box" class="stream-box" open hidden>
+            <summary>Live AI reply <span id="stream-count" class="muted"></span></summary>
+            <pre id="stream-raw"></pre>
+          </details>
+        </div>
+        <div id="capture-result" hidden>
+          <h2>Booked ✅</h2>
+          <ul id="result-list" class="history"></ul>
+          <div class="actions">
+            <button id="btn-next" class="primary">Done</button>
+          </div>
+        </div>
+        <div id="capture-empty" class="center" hidden>
+          <p>No follow-ups waiting. 🎉</p>
+          <button id="btn-go-today" class="ghost">See today's meetings</button>
+        </div>
+      </section>
+
+      <!-- RULES -->
+      <section id="view-rules" class="view" hidden>
+        <form id="rules-form" class="form">
+          <h3>When can tasks be booked?</h3>
+          <p class="muted small-text">FollowUp only books tasks inside these work windows, even if your calendar is free at other times.</p>
+          <ul id="rules-list" class="rules"></ul>
+          <button type="button" id="btn-add-window" class="ghost small">+ Add window</button>
+
+          <label class="check section-gap-sm">
+            <input type="checkbox" id="r-exact" />
+            Book an exact time I ask for (“at 19:00 tomorrow”) even outside these windows
+          </label>
+          <label>Smallest chunk when a long task is split (minutes)
+            <input id="r-minpiece" type="number" min="15" max="240" step="15" />
+          </label>
+
+          <h3 class="section-gap">Formats</h3>
+          <label>Time format
+            <select id="r-timefmt">
+              <option value="24h">24-hour (20:30)</option>
+              <option value="12h">12-hour (8:30 PM)</option>
+            </select>
+          </label>
+          <label>Date format
+            <select id="r-datefmt">
+              <option value="dmy">Tue 9 Dec</option>
+              <option value="mdy">Tue, Dec 9</option>
+              <option value="iso">2026-12-09</option>
+            </select>
+          </label>
+
+          <div class="actions">
+            <button type="button" id="btn-rules-reset" class="ghost">Reset to my plan</button>
+            <button type="submit" class="primary">Save</button>
+          </div>
+          <p id="rules-saved" class="muted" hidden>Saved.</p>
+        </form>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view" hidden>
+        <form id="settings-form" class="form">
+          <h3>Google Calendar</h3>
+          <div class="row-between">
+            <span id="google-status" class="muted">Checking…</span>
+            <button type="button" id="btn-google-toggle" class="ghost small">Connect</button>
+          </div>
+          <p class="hint">Redirect URI for Google Cloud: <code class="redirect-url"></code> <button type="button" class="link copy-redirect">Copy</button></p>
+
+          <h3 class="section-gap">Gemini</h3>
+          <label>API key
+            <input id="s-key" type="password" autocomplete="off" placeholder="Paste key from aistudio.google.com" />
+          </label>
+          <label>Model
+            <input id="s-model" type="text" />
+          </label>
+          <button type="button" id="btn-test-key" class="ghost small">Test key</button>
+          <span id="test-result" class="muted"></span>
+
+          <h3 class="section-gap">Timing</h3>
+          <label>Morning question at
+            <input id="s-morning" type="time" />
+          </label>
+          <label>Reminder before each booked task (minutes)
+            <input id="s-reminder" type="number" min="0" max="240" />
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="primary">Save</button>
+          </div>
+          <p id="settings-saved" class="muted" hidden>Saved.</p>
+          <p class="hint">Your key and today's meeting list are stored only in this Chrome profile.</p>
+        </form>
+      </section>
+    </main>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

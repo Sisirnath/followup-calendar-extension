@@ -1,0 +1,9 @@
+# Secrets — never upload
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+node_modules/
+*.log
