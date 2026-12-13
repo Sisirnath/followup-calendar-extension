@@ -3,6 +3,8 @@
 //
 //   1. cp .env.example .env      and put your Gemini key in .env (never commit it)
 //   2. npm run bench             (or: npm run bench -- --only=exact-call,no-tasks)
+//   3. npm run bench -- --fill   re-runs ONLY cases where the service never answered (overload, quota).
+//                                Cases the model answered, right or wrong, are never re-run.
 //
 // The API key is read from .env only — it is never in the code and never printed.
 
@@ -36,6 +38,9 @@ const models = (process.env.BENCH_MODELS || "gemini:gemini-flash-latest,gemini:g
 const delay = Number(process.env.BENCH_DELAY_MS ?? 4000);
 const only = process.argv.find((a) => a.startsWith("--only="))?.slice(7).split(",");
 const cases = set.cases.filter((c) => !only || only.includes(c.id));
+const fill = process.argv.includes("--fill");
+const previous = fill ? JSON.parse(readFileSync(join(ROOT, "bench/results.json"), "utf8")) : [];
+const noReply = (r) => !!r.error && !r.metrics;
 
 if (models.some((m) => m.kind === "gemini") && !process.env.GEMINI_API_KEY) {
   console.error("Missing GEMINI_API_KEY. Copy .env.example to .env and paste your key there (the file is git-ignored).");
@@ -60,8 +65,9 @@ async function runCase(m, c) {
       const { tasks, metrics } = await extractTasks(args);
       return { tasks, metrics, ...grade(tasks, c.expect) };
     } catch (err) {
-      const rateLimited = /429|quota|RESOURCE_EXHAUSTED|rate/i.test(err.message);
-      if (rateLimited && tryNo < 3) { process.stdout.write(" (rate limited, waiting 30 s)"); await sleep(30000); continue; }
+      // Service trouble, not a model answer: wait and ask again.
+      const busy = [429, 500, 502, 503, 504].includes(err.status);
+      if (busy && tryNo < 5) { process.stdout.write(` (HTTP ${err.status}, waiting 30 s)`); await sleep(30000); continue; }
       return { tasks: [], metrics: err.metrics || null, pass: false, fails: [err.message.slice(0, 200)], error: true };
     }
   }
@@ -77,6 +83,8 @@ for (const m of models) {
   console.log(`\n▶ ${label}`);
   const rows = [];
   for (const c of cases) {
+    const kept = previous.find((p) => p.label === label)?.rows.find((r) => r.id === c.id);
+    if (kept && !noReply(kept)) { rows.push(kept); continue; }
     process.stdout.write(`  ${c.id.padEnd(20)}`);
     const r = await runCase(m, c);
     rows.push({ id: c.id, ...r });
@@ -97,7 +105,8 @@ for (const m of models) {
     firstValid: withMetrics.filter((r) => r.metrics.firstPassValid).length,
     finalValid: withMetrics.filter((r) => r.metrics.finalValid).length,
     retries: withMetrics.filter((r) => r.metrics.attempts > 1).length,
-    errors: rows.filter((r) => r.error && !r.metrics).length,
+    errors: rows.filter(noReply).length,
+    answered: withMetrics.length,
     medLatency: median(withMetrics.map((r) => r.metrics.latencyMs)),
     medTtft: median(withMetrics.map((r) => r.metrics.ttftMs)),
     inTok, outTok, cost, priced: !!price,
@@ -109,14 +118,17 @@ const n = cases.length;
 let md = `# FollowUp — model benchmark\n\n`;
 md += `Run on ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC with \`npm run bench\`. `;
 md += `${n} baseline notes from [bench/cases.json](bench/cases.json); the "current time" is fixed at ${set.now} (${set.timeZone}) so results are repeatable.\n\n`;
-md += `| Model | Success | Valid JSON (1st try) | Schema-valid (1st try) | Valid after 1 retry | Median latency | Median time to first token | Tokens in / out | Cost for ${n} runs (paid tier) |\n`;
+md += `| Model | Success | Valid JSON (1st try) | Schema-valid (1st try) | Valid after 1 retry | Median latency | Median time to first token | Tokens in / out | Cost of answered runs (paid tier) |\n`;
 md += `|---|---|---|---|---|---|---|---|---|\n`;
 for (const r of all) {
-  md += `| \`${r.label}\`${r.modelVersion !== r.model.model ? `<br><sub>${r.modelVersion}</sub>` : ""} | **${r.success}/${n}** (${pct(r.success, n)}) | ${pct(r.firstJson, n)} | ${pct(r.firstValid, n)} | ${pct(r.finalValid, n)} | ${r.medLatency ?? "–"} ms | ${r.medTtft ?? "–"} ms | ${r.inTok} / ${r.outTok} | ${r.priced ? money(r.cost) : "price not set"} |\n`;
+  md += `| \`${r.label}\`${r.modelVersion !== r.model.model ? `<br><sub>${r.modelVersion}</sub>` : ""} | **${r.success}/${n}** (${pct(r.success, n)}) | ${pct(r.firstJson, r.answered)} | ${pct(r.firstValid, r.answered)} | ${pct(r.finalValid, r.answered)} | ${r.medLatency ?? "–"} ms | ${r.medTtft ?? "–"} ms | ${r.inTok} / ${r.outTok} | ${r.priced ? money(r.cost) : "price not set"} |\n`;
 }
 md += `\n**How to read it**\n`;
 md += `- **Success** — the final answer passed validation *and* matched the expected tasks (count, minutes, dates, exact times).\n`;
 md += `- **Valid JSON** — the first reply parsed as JSON. **Schema-valid** — it also passed [src/validate.js](src/validate.js). If not, the app retries once, sending the validation errors back to the model.\n`;
+const missing = all.filter((r) => r.errors);
+if (missing.length) md += `- **No reply** — ${missing.map((r) => `\`${r.label}\`: ${r.errors}`).join(", ")}. The service never answered these, so they count as not successful but are left out of the JSON percentages.\n`;
+if (fill) md += `- **Overloads** — cases where the service returned an overload or quota error were run again. Cases the model answered, right or wrong, were kept as they were.\n`;
 md += `- **Latency** — whole call, including the retry when there was one. **Time to first token** — when streaming text first appeared.\n`;
 md += `- **Cost** — token counts × prices in [bench/prices.json](bench/prices.json). On the free tier the actual cost was $0.\n\n`;
 md += `## Per case\n\n| Case | ${all.map((r) => `\`${r.label}\``).join(" | ")} |\n|---|${all.map(() => "---").join("|")}|\n`;

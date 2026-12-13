@@ -1,5 +1,5 @@
 {
   "_note": "USD per 1 million tokens, paid Standard tier (output includes thinking tokens). On the free tier the real cost is $0. Check https://ai.google.dev/gemini-api/docs/pricing before quoting; these were taken from Google's pages on 2026-12-12. Local Ollama models cost $0.",
-  "gemini-flash-latest":      { "input": 0.75, "output": 3.75, "_maps_to": "Gemini 3.6 Flash (introductory price until 2026-12-31)" },
+  "gemini-flash-latest":      { "input": 0.75, "output": 3.75, "_maps_to": "Gemini 3.8 Flash (introductory price until 2026-12-31, then 1.50 / 7.50)" },
   "gemini-flash-lite-latest": { "input": 0.30, "output": 2.50, "_maps_to": "Gemini 3.5 Flash-Lite" }
 }

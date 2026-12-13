@@ -58,7 +58,7 @@ async function streamGemini({ apiKey, model }, messages, schema, onText) {
       generationConfig: { responseMimeType: "application/json", responseSchema: schema, temperature: 0.1 },
     }),
   });
-  if (!res.ok) throw new Error(`Gemini: ${await errorText(res)}`);
+  if (!res.ok) throw Object.assign(new Error(`Gemini: ${await errorText(res)}`), { status: res.status });
   let text = "", ttftMs = null, usage = {}, modelVersion = model;
   for await (const line of lines(res)) {
     if (!line.startsWith("data:")) continue;
@@ -90,7 +90,7 @@ async function streamOllama({ model, host = "http://localhost:11434" }, messages
       messages: messages.map((m) => ({ role: m.role === "model" ? "assistant" : "user", content: m.text })),
     }),
   }).catch((e) => { throw new Error(`Ollama not reachable at ${host} (${e.message}). Is "ollama serve" running?`); });
-  if (!res.ok) throw new Error(`Ollama: ${await errorText(res)}`);
+  if (!res.ok) throw Object.assign(new Error(`Ollama: ${await errorText(res)}`), { status: res.status });
   let text = "", ttftMs = null, last = {};
   for await (const line of lines(res)) {
     const chunk = JSON.parse(line);

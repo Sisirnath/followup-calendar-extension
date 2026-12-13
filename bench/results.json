@@ -1,0 +1,1029 @@
+[
+  {
+    "label": "gemini:gemini-flash-latest",
+    "rows": [
+      {
+        "id": "hw-deadline",
+        "tasks": [
+          {
+            "title": "Math HW chapter 5",
+            "durationMinutes": 120,
+            "deadline": "2026-12-10T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 588,
+          "outputTokens": 271,
+          "ttftMs": 9719,
+          "latencyMs": 10115,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\"tasks\":[{\"title\":\"Math HW chapter 5\",\"durationMinutes\":120,\"deadline\":\"2026-12-10T23:59:00+01:00\",\"exactTime\":false,\"notes\":null,\"preferredEnd\":null,\"preferredStart\":null}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "reschedule-30min",
+        "tasks": [],
+        "metrics": {
+          "attempts": 2,
+          "firstPassJsonValid": true,
+          "firstPassValid": false,
+          "finalValid": false,
+          "errors": [
+            "tasks[0].preferredStart must be null or an ISO 8601 date-time with UTC offset (e.g. 2026-12-08T19:00:00+01:00), got \"2026-12-09T08:00:00+01:00Source: User note requesting to reschedule the session to tomorrow morning.{\""
+          ],
+          "firstErrors": [
+            "tasks[0].preferredStart must be null or an ISO 8601 date-time with UTC offset (e.g. 2026-12-08T19:00:00+01:00), got \"2026-12-09T08:00:00+01:00Source: User note requesting to reschedule the session to tomorrow morning.\""
+          ],
+          "inputTokens": 1408,
+          "outputTokens": 1153,
+          "ttftMs": 5768,
+          "latencyMs": 13299,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\"tasks\":[{\"title\":\"Listen 2/28: Innovation is not random\",\"durationMinutes\":30,\"deadline\":null,\"exactTime\":false,\"notes\":null,\"preferredStart\":\"2026-12-09T08:00:00+01:00Source: User note requesting to reschedule the session to tomorrow morning.{\"\n      }\n    ]\n  }"
+        },
+        "pass": false,
+        "fails": [
+          "The AI's answer still didn't pass validation after one retry: tasks[0].preferredStart must be null or an ISO 8601 date-time with UTC offset (e.g. 2026-12-08T19:00:00+01:00), got \"2026-12-09T08:00:00+0"
+        ],
+        "error": true
+      },
+      {
+        "id": "exact-call",
+        "tasks": [
+          {
+            "title": "Call Anna",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": "2026-12-09T19:00:00+01:00",
+            "preferredEnd": "2026-12-09T19:15:00+01:00",
+            "exactTime": true,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 584,
+          "outputTokens": 297,
+          "ttftMs": 5666,
+          "latencyMs": 5991,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\"tasks\":[{\"title\":\"Call Anna\",\"durationMinutes\":15,\"deadline\":null,\"exactTime\":true,\"notes\":null,\"preferredEnd\":\"2026-12-09T19:15:00+01:00\",\"preferredStart\":\"2026-12-09T19:00:00+01:00\"}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "three-items",
+        "tasks": [
+          {
+            "title": "Write Chemistry lab report",
+            "durationMinutes": 180,
+            "deadline": "2026-12-11T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Email professor about extension",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Read chapter 7",
+            "durationMinutes": 60,
+            "deadline": "2026-12-14T09:00:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 602,
+          "outputTokens": 619,
+          "ttftMs": 13942,
+          "latencyMs": 14608,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\"tasks\":[{\"title\":\"Write Chemistry lab report\",\"durationMinutes\":180,\"deadline\":\"2026-12-11T23:59:00+01:00\",\"exactTime\":false,\"notes\":null,\"preferredEnd\":null,\"preferredStart\":null},{\"title\":\"Email professor about extension\",\"durationMinutes\":15,\"deadline\":null,\"exactTime\":false,\"notes\":null,\"preferredEnd\":null,\"preferredStart\":null},{\"title\":\"Read chapter 7\",\"durationMinutes\":60,\"deadline\":\"2026-12-14T09:00:00+01:00\",\"exactTime\":false,\"notes\":null,\"preferredEnd\":null,\"preferredStart\":null}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "chit-chat-plus-one",
+        "tasks": [
+          {
+            "title": "Prepare slides for Thursday's review",
+            "durationMinutes": 60,
+            "deadline": "2026-12-10T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 592,
+          "outputTokens": 495,
+          "ttftMs": 70633,
+          "latencyMs": 71088,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Prepare slides for Thursday's review\",\n      \"durationMinutes\": 60,\n      \"deadline\": \"2026-12-10T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "split-sessions",
+        "tasks": [
+          {
+            "title": "Spanish practice sessions",
+            "durationMinutes": 90,
+            "deadline": "2026-12-13T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 583,
+          "outputTokens": 3830,
+          "ttftMs": 34140,
+          "latencyMs": 34614,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Spanish practice sessions\",\n      \"durationMinutes\": 90,\n      \"deadline\": \"2026-12-13T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredStart\": null    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "tonight-window",
+        "tasks": [],
+        "metrics": {
+          "attempts": 2,
+          "firstPassJsonValid": true,
+          "firstPassValid": false,
+          "finalValid": false,
+          "errors": [
+            "tasks[0].preferredStart must be null or an ISO 8601 date-time with UTC offset (e.g. 2026-12-08T19:00:00+01:00), got \"2026-12-08T18:00:00+01:00激励 preferredEnd: 2026-12-08T22:00:00+01:00\""
+          ],
+          "firstErrors": [
+            "tasks[0].preferredStart must be null or an ISO 8601 date-time with UTC offset (e.g. 2026-12-08T19:00:00+01:00), got \"2026-12-08T18:00:00+01:00激励 preferredEnd: 2026-12-08T22:00:00+01:00\""
+          ],
+          "inputTokens": 1390,
+          "outputTokens": 721,
+          "ttftMs": 16077,
+          "latencyMs": 56486,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Review PR from Sam\",\n      \"durationMinutes\": 30,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredStart\": \"2026-12-08T18:00:00+01:00激励 preferredEnd: 2026-12-08T22:00:00+01:00\"\n    }\n  ]\n}"
+        },
+        "pass": false,
+        "fails": [
+          "The AI's answer still didn't pass validation after one retry: tasks[0].preferredStart must be null or an ISO 8601 date-time with UTC offset (e.g. 2026-12-08T19:00:00+01:00), got \"2026-12-08T18:00:00+0"
+        ],
+        "error": true
+      },
+      {
+        "id": "two-errands",
+        "tasks": [
+          {
+            "title": "Book flights for conference",
+            "durationMinutes": 30,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Submit expense report",
+            "durationMinutes": 30,
+            "deadline": "2026-12-11T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 586,
+          "outputTokens": 782,
+          "ttftMs": 22937,
+          "latencyMs": 23561,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Book flights for conference\",\n      \"durationMinutes\": 30,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    },\n    {\n      \"title\": \"Submit expense report\",\n      \"durationMinutes\": 30,\n      \"deadline\": \"2026-12-11T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "rewatch-90min",
+        "tasks": [
+          {
+            "title": "Watch Neural networks lecture recording",
+            "durationMinutes": 90,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": "Saturday"
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 583,
+          "outputTokens": 16468,
+          "ttftMs": 119689,
+          "latencyMs": 119994,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Watch Neural networks lecture recording\",\n      \"durationMinutes\": 90,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": \"Saturday\",\n      \"preferredStart\": null    }\n  ]\n}"
+        },
+        "pass": false,
+        "fails": [
+          "\"Watch Neural networks lecture recording\": start none, expected on 2026-12-12"
+        ]
+      },
+      {
+        "id": "no-tasks",
+        "tasks": [],
+        "metrics": null,
+        "pass": false,
+        "fails": [
+          "Gemini: You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current "
+        ],
+        "error": true
+      },
+      {
+        "id": "big-assignment",
+        "tasks": [
+          {
+            "title": "Physics problem set",
+            "durationMinutes": 240,
+            "deadline": "2026-12-14T23:59:00+01:00",
+            "preferredStart": "2026-12-12T08:00:00+01:00",
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 2,
+          "firstPassJsonValid": true,
+          "firstPassValid": false,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [
+            "tasks[0].preferredStart must be null or an ISO 8601 date-time with UTC offset (e.g. 2026-12-08T19:00:00+01:00), got \"2026-12-12T08:00:00+01:000\""
+          ],
+          "inputTokens": 1412,
+          "outputTokens": 2832,
+          "ttftMs": 44429,
+          "latencyMs": 79473,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\"tasks\":[{\"title\":\"Physics problem set\",\"durationMinutes\":240,\"deadline\":\"2026-12-14T23:59:00+01:00\",\"exactTime\":false,\"notes\":null,\"preferredStart\":\"2026-12-12T08:00:00+01:00\"}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "quick-task",
+        "tasks": [
+          {
+            "title": "Send Client call notes to team",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 580,
+          "outputTokens": 291,
+          "ttftMs": 35810,
+          "latencyMs": 35922,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\"tasks\":[{\"title\":\"Send Client call notes to team\",\"durationMinutes\":15,\"deadline\":null,\"exactTime\":false,\"notes\":null,\"preferredEnd\":null,\"preferredStart\":null}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "exact-gym",
+        "tasks": [
+          {
+            "title": "Gym",
+            "durationMinutes": 60,
+            "deadline": null,
+            "preferredStart": "2026-12-09T08:30:00+01:00",
+            "preferredEnd": "2026-12-09T09:30:00+01:00",
+            "exactTime": true,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 586,
+          "outputTokens": 266,
+          "ttftMs": 21967,
+          "latencyMs": 22512,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\"tasks\":[{\"title\":\"Gym\",\"durationMinutes\":60,\"deadline\":null,\"exactTime\":true,\"notes\":null,\"preferredEnd\":\"2026-12-09T09:30:00+01:00\",\"preferredStart\":\"2026-12-09T08:30:00+01:00\"}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "messy-four",
+        "tasks": [
+          {
+            "title": "Update budget sheet",
+            "durationMinutes": 60,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Ping legal re contract",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Draft blog post",
+            "durationMinutes": 120,
+            "deadline": "2026-12-11T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Schedule 1:1 with Priya",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": "For next week"
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 614,
+          "outputTokens": 681,
+          "ttftMs": 19751,
+          "latencyMs": 20509,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\"tasks\":[{\"title\":\"Update budget sheet\",\"durationMinutes\":60,\"deadline\":null,\"exactTime\":false,\"notes\":null,\"preferredEnd\":null,\"preferredStart\":null},{\"title\":\"Ping legal re contract\",\"durationMinutes\":15,\"deadline\":null,\"exactTime\":false,\"notes\":null,\"preferredEnd\":null,\"preferredStart\":null},{\"title\":\"Draft blog post\",\"durationMinutes\":120,\"deadline\":\"2026-12-11T23:59:00+01:00\",\"exactTime\":false,\"notes\":null,\"preferredEnd\":null,\"preferredStart\":null},{\"title\":\"Schedule 1:1 with Priya\",\"durationMinutes\":15,\"deadline\":null,\"exactTime\":false,\"notes\":\"For next week\",\"preferredEnd\":null,\"preferredStart\":null}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "non-english",
+        "tasks": [
+          {
+            "title": "Revisar el informe de ventas",
+            "durationMinutes": 60,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 584,
+          "outputTokens": 23617,
+          "ttftMs": 149445,
+          "latencyMs": 149633,
+          "modelVersion": "gemini-3.8-flash",
+          "raw": "{\"tasks\":[{\"title\":\"Revisar el informe de ventas\",\"durationMinutes\":60,\"deadline\":null,\"exactTime\":false,\"notes\":null,\"preferredEnd\":null,\"preferredStart\":null}]}"
+        },
+        "pass": false,
+        "fails": [
+          "\"Revisar el informe de ventas\": start none, expected on 2026-12-09"
+        ]
+      }
+    ],
+    "modelVersion": "gemini-3.8-flash",
+    "success": 10,
+    "firstJson": 14,
+    "firstValid": 11,
+    "finalValid": 12,
+    "retries": 3,
+    "errors": 1,
+    "answered": 14,
+    "medLatency": 23561,
+    "medTtft": 21967,
+    "inTok": 10692,
+    "outTok": 52323,
+    "cost": 0.20423025,
+    "priced": true
+  },
+  {
+    "label": "gemini:gemini-flash-lite-latest",
+    "rows": [
+      {
+        "id": "hw-deadline",
+        "tasks": [
+          {
+            "title": "Math HW chapter 5",
+            "durationMinutes": 120,
+            "deadline": "2026-12-10T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 588,
+          "outputTokens": 103,
+          "ttftMs": 1702,
+          "latencyMs": 1767,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Math HW chapter 5\",\n      \"durationMinutes\": 120,\n      \"deadline\": \"2026-12-10T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "reschedule-30min",
+        "tasks": [
+          {
+            "title": "Listen 2/28: Innovation is not random",
+            "durationMinutes": 30,
+            "deadline": null,
+            "preferredStart": "2026-12-09T08:00:00+01:00",
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 588,
+          "outputTokens": 75,
+          "ttftMs": 693,
+          "latencyMs": 830,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\"tasks\": [{\"title\": \"Listen 2/28: Innovation is not random\", \"durationMinutes\": 30, \"deadline\": null, \"exactTime\": false, \"notes\": null, \"preferredStart\": \"2026-12-09T08:00:00+01:00\"}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "exact-call",
+        "tasks": [
+          {
+            "title": "Call Anna",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": "2026-12-09T19:00:00+01:00",
+            "preferredEnd": "2026-12-09T19:15:00+01:00",
+            "exactTime": true,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 584,
+          "outputTokens": 86,
+          "ttftMs": 624,
+          "latencyMs": 716,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\"tasks\":[{\"title\":\"Call Anna\",\"durationMinutes\":15,\"deadline\":null,\"exactTime\":true,\"notes\":null,\"preferredEnd\":\"2026-12-09T19:15:00+01:00\",\"preferredStart\":\"2026-12-09T19:00:00+01:00\"}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "three-items",
+        "tasks": [
+          {
+            "title": "Chemistry lab report",
+            "durationMinutes": 180,
+            "deadline": "2026-12-11T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Email professor about extension",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Read chapter 7 for Chemistry",
+            "durationMinutes": 60,
+            "deadline": "2026-12-14T09:00:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": "Before next class on Monday"
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 602,
+          "outputTokens": 237,
+          "ttftMs": 716,
+          "latencyMs": 1063,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Chemistry lab report\",\n      \"durationMinutes\": 180,\n      \"deadline\": \"2026-12-11T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredStart\": null\n    },\n    {\n      \"title\": \"Email professor about extension\",\n      \"durationMinutes\": 15,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredStart\": null\n    },\n    {\n      \"title\": \"Read chapter 7 for Chemistry\",\n      \"durationMinutes\": 60,\n      \"deadline\": \"2026-12-14T09:00:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": \"Before next class on Monday\",\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "chit-chat-plus-one",
+        "tasks": [
+          {
+            "title": "Prepare slides for Thursday's review",
+            "durationMinutes": 60,
+            "deadline": "2026-12-10T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 592,
+          "outputTokens": 104,
+          "ttftMs": 931,
+          "latencyMs": 1131,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Prepare slides for Thursday's review\",\n      \"durationMinutes\": 60,\n      \"deadline\": \"2026-12-10T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "split-sessions",
+        "tasks": [
+          {
+            "title": "Spanish practice session 1",
+            "durationMinutes": 45,
+            "deadline": "2026-12-13T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Spanish practice session 2",
+            "durationMinutes": 45,
+            "deadline": "2026-12-13T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 583,
+          "outputTokens": 192,
+          "ttftMs": 588,
+          "latencyMs": 884,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Spanish practice session 1\",\n      \"durationMinutes\": 45,\n      \"deadline\": \"2026-12-13T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    },\n    {\n      \"title\": \"Spanish practice session 2\",\n      \"durationMinutes\": 45,\n      \"deadline\": \"2026-12-13T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "tonight-window",
+        "tasks": [
+          {
+            "title": "Review PR from Sam",
+            "durationMinutes": 30,
+            "deadline": null,
+            "preferredStart": "2026-12-08T18:00:00+01:00",
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 582,
+          "outputTokens": 70,
+          "ttftMs": 614,
+          "latencyMs": 708,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\"tasks\": [{\"title\": \"Review PR from Sam\", \"durationMinutes\": 30, \"deadline\": null, \"exactTime\": false, \"notes\": null, \"preferredStart\": \"2026-12-08T18:00:00+01:00\"}]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "two-errands",
+        "tasks": [
+          {
+            "title": "Book flights for the conference",
+            "durationMinutes": 30,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Submit the expense report",
+            "durationMinutes": 30,
+            "deadline": "2026-12-11T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 586,
+          "outputTokens": 166,
+          "ttftMs": 1089,
+          "latencyMs": 1239,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Book flights for the conference\",\n      \"durationMinutes\": 30,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    },\n    {\n      \"title\": \"Submit the expense report\",\n      \"durationMinutes\": 30,\n      \"deadline\": \"2026-12-11T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "rewatch-90min",
+        "tasks": [
+          {
+            "title": "Watch the recording of Lecture: Neural networks",
+            "durationMinutes": 90,
+            "deadline": null,
+            "preferredStart": "2026-12-12T08:00:00+01:00",
+            "preferredEnd": "2026-12-12T12:00:00+01:00",
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 583,
+          "outputTokens": 131,
+          "ttftMs": 2329,
+          "latencyMs": 2553,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Watch the recording of Lecture: Neural networks\",\n      \"durationMinutes\": 90,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": \"2026-12-12T12:00:00+01:00\",\n      \"preferredStart\": \"2026-12-12T08:00:00+01:00\"\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "no-tasks",
+        "tasks": [],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 581,
+          "outputTokens": 9,
+          "ttftMs": 3054,
+          "latencyMs": 3068,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": []\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "big-assignment",
+        "tasks": [
+          {
+            "title": "Physics problem set",
+            "durationMinutes": 240,
+            "deadline": "2026-12-14T23:59:00+01:00",
+            "preferredStart": "2026-12-12T08:00:00+01:00",
+            "preferredEnd": "2026-12-13T22:00:00+01:00",
+            "exactTime": false,
+            "notes": "Start this weekend"
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 592,
+          "outputTokens": 155,
+          "ttftMs": 677,
+          "latencyMs": 892,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Physics problem set\",\n      \"durationMinutes\": 240,\n      \"deadline\": \"2026-12-14T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": \"Start this weekend\",\n      \"preferredEnd\": \"2026-12-13T22:00:00+01:00\",\n      \"preferredStart\": \"2026-12-12T08:00:00+01:00\"\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "quick-task",
+        "tasks": [
+          {
+            "title": "Send meeting notes to the team",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": "quick"
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 580,
+          "outputTokens": 79,
+          "ttftMs": 914,
+          "latencyMs": 962,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Send meeting notes to the team\",\n      \"durationMinutes\": 15,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": \"quick\",\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "exact-gym",
+        "tasks": [
+          {
+            "title": "Gym",
+            "durationMinutes": 60,
+            "deadline": null,
+            "preferredStart": "2026-12-09T08:30:00+01:00",
+            "preferredEnd": "2026-12-09T09:30:00+01:00",
+            "exactTime": true,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 586,
+          "outputTokens": 96,
+          "ttftMs": 771,
+          "latencyMs": 772,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\"tasks\": [{\"title\": \"Gym\", \"durationMinutes\": 60, \"deadline\": null, \"exactTime\": true, \"notes\": null, \"preferredEnd\": \"2026-12-09T09:30:00+01:00\", \"preferredStart\": \"2026-12-09T08:30:00+01:00\"}]}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "messy-four",
+        "tasks": [
+          {
+            "title": "Update the budget sheet",
+            "durationMinutes": 60,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Ping legal re contract",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Draft blog post",
+            "durationMinutes": 120,
+            "deadline": "2026-12-11T23:59:00+01:00",
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          },
+          {
+            "title": "Schedule 1:1 with Priya",
+            "durationMinutes": 15,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 614,
+          "outputTokens": 296,
+          "ttftMs": 1664,
+          "latencyMs": 2089,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Update the budget sheet\",\n      \"durationMinutes\": 60,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    },\n    {\n      \"title\": \"Ping legal re contract\",\n      \"durationMinutes\": 15,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    },\n    {\n      \"title\": \"Draft blog post\",\n      \"durationMinutes\": 120,\n      \"deadline\": \"2026-12-11T23:59:00+01:00\",\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    },\n    {\n      \"title\": \"Schedule 1:1 with Priya\",\n      \"durationMinutes\": 15,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": true,
+        "fails": []
+      },
+      {
+        "id": "non-english",
+        "tasks": [
+          {
+            "title": "Revisar el informe de ventas – Ventas semanal",
+            "durationMinutes": 60,
+            "deadline": null,
+            "preferredStart": null,
+            "preferredEnd": null,
+            "exactTime": false,
+            "notes": ""
+          }
+        ],
+        "metrics": {
+          "attempts": 1,
+          "firstPassJsonValid": true,
+          "firstPassValid": true,
+          "finalValid": true,
+          "errors": [],
+          "firstErrors": [],
+          "inputTokens": 584,
+          "outputTokens": 83,
+          "ttftMs": 2406,
+          "latencyMs": 2537,
+          "modelVersion": "gemini-3.5-flash-lite",
+          "raw": "{\n  \"tasks\": [\n    {\n      \"title\": \"Revisar el informe de ventas – Ventas semanal\",\n      \"durationMinutes\": 60,\n      \"deadline\": null,\n      \"exactTime\": false,\n      \"notes\": null,\n      \"preferredEnd\": null,\n      \"preferredStart\": null\n    }\n  ]\n}"
+        },
+        "pass": false,
+        "fails": [
+          "\"Revisar el informe de ventas – Ventas semanal\": start none, expected on 2026-12-09"
+        ]
+      }
+    ],
+    "modelVersion": "gemini-3.5-flash-lite",
+    "success": 14,
+    "firstJson": 15,
+    "firstValid": 15,
+    "finalValid": 15,
+    "retries": 0,
+    "errors": 0,
+    "answered": 15,
+    "medLatency": 1063,
+    "medTtft": 914,
+    "inTok": 8825,
+    "outTok": 1882,
+    "cost": 0.0073525,
+    "priced": true
+  }
+]
