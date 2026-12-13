@@ -14,6 +14,18 @@ When a meeting or class ends, FollowUp asks what you need to do next. It reads y
 | `tests/` | Unit tests (`npm test`) |
 | `.env.example` | Template for your API key. Copy it to `.env`, which is never committed |
 
+## Screenshots
+
+| 1. Write what you need to do | 2. Gemini's reply streams in | 3. Tasks are booked |
+|---|---|---|
+| ![Note screen after a meeting called Math 101, with three tasks typed in](docs/screenshots/1-note.png) | ![Two task titles and the raw JSON appearing while the reply arrives](docs/screenshots/2-streaming.png) | ![Three booked tasks with their times and Edit and Undo links](docs/screenshots/3-booked.png) |
+
+| Today's meetings | Work windows in Rules | Help |
+|---|---|---|
+| ![List of today's meetings with Join buttons and recently booked tasks](docs/screenshots/4-today.png) | ![Morning, evening and Saturday work windows with days and times](docs/screenshots/5-rules.png) | ![Do's and don'ts for writing a note](docs/screenshots/6-help.png) |
+
+*The meetings are sample data. The AI reply is a real one from Gemini Flash-Lite, replayed for the screenshots.*
+
 ## How it works
 
 1. **Morning check-in.** At your morning time (8:00 by default), or the first time Chrome opens after it, a small window lists today's meetings. Tick the ones that need a follow-up.
