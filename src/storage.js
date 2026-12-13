@@ -7,7 +7,7 @@ export const DEFAULT_SETTINGS = {
   dateFormat: "dmy", // "dmy" (Tue 9 Dec) | "mdy" (Tue, Dec 9) | "iso" (2026-12-09)
   rules: DEFAULT_RULES,
   geminiKey: "",
-  geminiModel: "gemini-flash-lite-latest", // beat gemini-flash-latest in our benchmark, see RESULTS.md
+  geminiModel: "gemini-flash-lite-latest", // as accurate as gemini-flash-latest in our benchmark but much faster, see RESULTS.md
   morningTime: "08:00", // when the "which meetings need follow-up?" prompt appears
   reminderMinutes: 10, // pop-up reminder before each booked task
 };

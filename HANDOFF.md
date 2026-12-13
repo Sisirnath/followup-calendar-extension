@@ -82,4 +82,4 @@
 - "Morning" is 05:00–12:00 in the prompt, so the work windows in the Rules tab decide the actual time. It was 08:00–12:00, which missed the 06:00–07:15 windows.
 - Known gap: "for Friday's workshop" is not always read as a deadline. The Help tab tells users to write "by Friday".
 - Icon source: `icons/icon.svg` (32, 48, 128 px) and `icons/icon-small.svg` (16 px).
-- RESULTS.md is from before this prompt change and needs a full rerun. Flash's free tier allows 20 requests a day.
+- RESULTS.md was rerun with this prompt: 15/15 on both models. A rerun overwrites its hand-written "What changed" section. Flash's free tier allows 20 requests a day.
