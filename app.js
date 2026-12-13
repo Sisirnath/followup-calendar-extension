@@ -93,6 +93,9 @@ async function show(view) {
 }
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => show(t.dataset.view)));
 
+$("help-rules").addEventListener("click", () => show("rules"));
+$("help-version").textContent = chrome.runtime.getManifest().version;
+
 /* ---------- TODAY ---------- */
 
 async function renderToday() {

@@ -143,3 +143,9 @@ test("a whole-day preference is booked on that day, inside a work window", () =>
   assert.equal(r.status, "preferred");
   assert.equal(r.start, at(6, 0, 2));
 });
+
+test("'tomorrow morning' (05:00–12:00) is booked in the morning work window, not the evening one", () => {
+  const [r] = scheduleTasks([{ title: "Read", durationMinutes: 30, preferredStart: iso(at(5, 0, 1)), preferredEnd: iso(at(12, 0, 1)) }], [], base, DEFAULT_RULES);
+  assert.equal(r.status, "preferred");
+  assert.equal(r.start, at(6, 0, 1));
+});

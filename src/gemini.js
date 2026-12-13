@@ -67,7 +67,7 @@ Rules:
 - preferredStart / preferredEnd: WHEN the user wants to work on it.
   * Exact time ("at 7pm tomorrow") -> preferredStart = that time, preferredEnd = preferredStart + duration,
     exactTime = true. In every other case exactTime = false.
-  * Part of day ("tonight", "Saturday morning") -> a window: morning 08:00–12:00, afternoon 12:00–17:00,
+  * Part of day ("tonight", "Saturday morning") -> a window: morning 05:00–12:00, afternoon 12:00–17:00,
     evening/tonight 18:00–22:00, on the right date.
   * Day or range of days without a time ("tomorrow", "on Saturday", "this weekend", "next week") -> the whole
     of it: preferredStart = 00:00 on the first day, preferredEnd = 23:59 on the last day. Never drop the day.

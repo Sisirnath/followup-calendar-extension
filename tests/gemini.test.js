@@ -26,3 +26,8 @@ test("prompt lists real dates for the coming days", () => {
   const p = buildPrompt({ text: "x", meetingTitle: "M", now: new Date(2026, 11, 8, 10), timeZone: "Europe/Stockholm" });
   assert.match(p, /Tue 2026-12-08 \(today\), Wed 2026-12-09 \(tomorrow\), Thu 2026-12-10, Fri 2026-12-11/);
 });
+
+test("morning starts early enough to reach the user's early work windows", () => {
+  const p = buildPrompt({ text: "x", meetingTitle: "M", now: new Date(2026, 11, 8, 10), timeZone: "Europe/Stockholm" });
+  assert.match(p, /morning 05:00–12:00/);
+});

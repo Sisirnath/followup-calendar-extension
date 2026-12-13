@@ -13,6 +13,7 @@
         <button class="tab" data-view="today" role="tab">Today</button>
         <button class="tab" data-view="rules" role="tab">Rules</button>
         <button class="tab" data-view="settings" role="tab">Settings</button>
+        <button class="tab" data-view="help" role="tab">Help</button>
       </nav>
     </header>
 
@@ -89,6 +90,15 @@
             <button id="btn-schedule" class="primary">Schedule</button>
           </div>
           <p class="hint">Tip: press <kbd>⌘/Ctrl</kbd> + <kbd>Enter</kbd> to schedule.</p>
+          <details class="hint">
+            <summary>How to write a note</summary>
+            <ul>
+              <li><strong>“by Friday”</strong> means it's due then. <strong>“on Friday”</strong> means do it that day.</li>
+              <li>Say how long it takes, or the AI will guess.</li>
+              <li>Put each task on its own line.</li>
+              <li>Leave out anything private, because the note goes to Google Gemini.</li>
+            </ul>
+          </details>
         </div>
         <div id="capture-working" class="center" hidden>
           <div class="spinner"></div>
@@ -151,6 +161,39 @@
         </form>
       </section>
 
+      <!-- HELP -->
+      <section id="view-help" class="view help" hidden>
+        <h3>How to write a note</h3>
+        <p class="help-example">Math HW chapter 5, 2 hours, by Thursday. Do it tomorrow evening.</p>
+        <p class="muted">Say what it is, how long it takes, when it's due, and when you want to do it.</p>
+
+        <h3 class="section-gap">Do</h3>
+        <dl>
+          <dt>“by Friday”</dt><dd>The task is due then. It's booked in a free work window before the end of Friday.</dd>
+          <dt>“on Friday”</dt><dd>You want to do it that day.</dd>
+          <dt>“tomorrow morning”</dt><dd>Booked in your morning work window. Change your windows in <button type="button" class="link" id="help-rules">Rules</button>.</dd>
+          <dt>“at 19:00 tomorrow”</dt><dd>Booked at exactly that time if it's free, even outside your work windows, unless you turn that off in Rules.</dd>
+          <dt>“30 min”</dt><dd>Without a length, the AI guesses one.</dd>
+        </dl>
+        <p class="muted">Put each task on its own line. Any language should work.</p>
+
+        <h3 class="section-gap">Don't</h3>
+        <dl>
+          <dt>“for Friday's workshop”</dt><dd>The due date can be missed. Write “by Friday” instead.</dd>
+          <dt>“every Monday”</dt><dd>Repeating tasks aren't supported. Write each one separately.</dd>
+          <dt>“move this meeting”</dt><dd>FollowUp can't change your meetings. It books a new task and leaves the meeting where it is.</dd>
+          <dt>Private details</dt><dd>Your note goes to Google Gemini. On a free key, Google may use it to improve its products.</dd>
+        </dl>
+
+        <h3 class="section-gap">Good to know</h3>
+        <ul>
+          <li>Tasks are booked straight away. Check the result, then use <strong>Edit</strong> or <strong>Undo</strong> if something is off.</li>
+          <li>Only your main Google calendar and the FollowUp Tasks calendar are checked for free time.</li>
+          <li>If Google asks you to connect again, that's normal. Nothing you saved is lost.</li>
+        </ul>
+        <p class="hint">FollowUp version <span id="help-version"></span></p>
+      </section>
+
       <!-- SETTINGS -->
       <section id="view-settings" class="view" hidden>
         <form id="settings-form" class="form">
@@ -172,7 +215,7 @@
           <span id="test-result" class="muted"></span>
 
           <h3 class="section-gap">Timing</h3>
-          <label>Morning question at
+          <label>Show today's meeting list at
             <input id="s-morning" type="time" />
           </label>
           <label>Reminder before each booked task (minutes)

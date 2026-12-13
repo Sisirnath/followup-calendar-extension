@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 16 16">
+  <!-- Simplified drawing for 16 px, aligned to whole pixels. -->
+  <rect width="16" height="16" rx="3" fill="#174ea6"/>
+  <rect x="1" y="2" width="9" height="8" rx="1" fill="#fff"/>
+  <path d="M1 4V3a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v1z" fill="#8ab4f8"/>
+  <rect x="6" y="5" width="3" height="3" fill="#ff8f00"/>
+  <rect x="7" y="8" width="9" height="8" fill="#174ea6"/>
+  <rect x="8" y="9" width="7" height="6" rx="1" fill="#fff"/>
+  <path d="M9 11h5v1H9zM9 13h4v1H9z" fill="#ff8f00"/>
+  <path d="M9 6h4v1h1l-1.500 2L11 7h1z" fill="#ff8f00"/>
+</svg>

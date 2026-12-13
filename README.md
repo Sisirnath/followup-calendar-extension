@@ -29,6 +29,27 @@ When a meeting or class ends, FollowUp asks what you need to do next. It reads y
    - If nothing fits before the deadline, the task is booked in the next window after it and flagged ⚠.
    - Time format (24h/12h) and date format are also set here.
 
+## Writing notes: do's and don'ts (version 1.1.0)
+
+The same guide is in the extension's **Help** tab.
+
+| Do write | What happens |
+|---|---|
+| "by Friday" | It's due then, and is booked in a free work window before the end of Friday |
+| "on Friday" | It's booked on that day |
+| "tomorrow morning" | It's booked in your morning work window, which you set in the **Rules** tab |
+| "at 19:00 tomorrow" | It's booked at that exact time if it's free |
+| "30 min" | That length is used. Without one, the AI guesses |
+
+| Avoid | Why |
+|---|---|
+| "for Friday's workshop" | The due date can be missed. Write "by Friday" instead |
+| "every Monday" | Repeating tasks aren't supported |
+| "move this meeting" | FollowUp can't change your meetings. It books a new task and leaves the meeting where it is |
+| Private details | Your note goes to Google Gemini, which may use it to improve its products on a free key |
+
+Tasks are booked straight away, so check the result and use **Edit** or **Undo** if something is off.
+
 ## Setup (about 10 minutes, one time)
 
 ### 1. Load the extension

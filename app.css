@@ -169,3 +169,14 @@ kbd { border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; font-
 .stream-box { text-align: left; margin-top: 8px; font-size: 12px; }
 .stream-box summary { cursor: pointer; color: var(--muted); }
 .stream-box pre { max-height: 160px; overflow: auto; white-space: pre-wrap; word-break: break-word; margin: 6px 0 0; padding: 8px; border-radius: 8px; background: rgba(127,127,127,.1); font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* Help tab */
+.help dl { margin: 0; }
+.help dt { font-weight: 600; }
+.help dd { margin: 0 0 10px; color: var(--muted); }
+.help ul { margin: 0; padding-left: 18px; }
+.help li { margin-bottom: 6px; }
+.help p { margin: 6px 0; }
+.help-example { background: var(--surface); border-radius: var(--radius); padding: 10px 12px; }
+details.hint summary { cursor: pointer; }
+details.hint ul { margin: 6px 0 0; padding-left: 18px; }
