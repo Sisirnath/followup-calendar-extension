@@ -4,6 +4,8 @@ When a meeting or class ends, FollowUp asks what you need to do next. It reads y
 
 > Built for the School of AI course (EAG V4): Session 1 is the extension, Session 2 adds streaming, validated JSON and a model benchmark ([RESULTS.md](RESULTS.md)).
 
+**▶ [Watch the 90-second demo on YouTube](https://www.youtube.com/watch?v=HfttP0atW84).** It shows the real interface with sample meetings and a simulated calendar.
+
 **Get the code:** `git clone` this repo, or click **Code → Download ZIP** and unzip it. Then follow [Setup](#setup-about-10-minutes-one-time) below.
 
 | Folder / file | What it is |
